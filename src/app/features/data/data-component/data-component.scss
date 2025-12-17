@@ -1,0 +1,49 @@
+.container {
+    padding: 32px;
+    width: 50%;
+    margin: 15px auto;
+    border-radius: 8px;
+    background-color: #6a1158;
+    color: #ffffff;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+    mat-form-field {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    mat-select, mat-label, mat-error, input {
+      color: #ffffff;
+    }
+
+    mat-card {
+      background-color: #c529a6;
+    }
+
+    button {
+      color: #6a1158;
+      margin: 15px 0px 15px 0px;
+    }
+
+    mat-card {
+      margin-top: 20px;
+      padding: 8px;
+
+      th {
+        column-span: 2;
+      }
+
+      th, td {
+        padding: 8px;
+        width: 50%;
+      }
+
+      .oddRow {
+        background-color: rgb(212, 73, 199);
+      }
+
+      .evenRow {
+        background-color: rgb(161, 47, 131);
+      }
+    }
+}

@@ -1,0 +1,86 @@
+<div class="container">
+  <h2>Covid adatok</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Ország</mat-label>
+    <mat-select [(value)]="selectedCountry">
+      @for (country of countries; track country) {
+        <mat-option [value]="country">
+          {{ country }}
+        </mat-option>
+      } @empty {
+        <mat-option>
+          Nincs lekérdezhető adat egyetlen országról sem
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="loadData()"
+    [disabled]="loading"
+  >
+    @if (loading) {
+      <mat-progress-spinner 
+        diameter="20" 
+        mode="indeterminate">
+      </mat-progress-spinner>
+    } @else {
+      Betöltés
+    }
+  </button>
+
+  @if (error) {
+    <mat-card class="error">
+      {{ error }}
+    </mat-card>
+  }
+
+  @if (result) {
+    <mat-card>
+      <table>
+        <thead>
+          <th colspan="2">{{ result.country }}</th>
+          <th></th>
+        </thead>
+        <tbody>
+          <tr class="oddRow">
+            <td>Főváros</td>
+            <td>{{ result.capital_city }}</td>            
+          </tr>
+          <tr class="evenRow">
+            <td>Kontinens</td>
+            <td>{{ result.continent }}</td>            
+          </tr>
+          <tr class="oddRow">
+            <td>Megerősített megbetegedések</td>
+            <td>{{ result.confirmed | number }}</td>            
+          </tr>
+          <tr class="evenRow">
+            <td>Halálozások</td>
+            <td>{{ result.deaths | number }}</td>            
+          </tr>
+          <tr class="oddRow">
+            <td>Népesség</td>
+            <td>{{ result.population | number }}</td>            
+          </tr>
+          <tr class="evenRow">
+            <td>Frissítve</td>
+            <td>{{ result.updated }}</td>            
+          </tr>
+        </tbody>
+      </table>
+    </mat-card>
+
+    <button 
+      mat-raised-button
+      (click)="addToCompare(result)"
+    >
+      Hozzáadás az összehasonlításhoz
+    </button>
+    <app-compare-chart-component></app-compare-chart-component>
+  }
+</div>
+

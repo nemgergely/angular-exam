@@ -1,0 +1,27 @@
+<mat-toolbar>
+  <img src="https://www.ifri.org/sites/default/files/migrated_files/images/thumbnails/image/shutterstock_1663374028.jpg" alt="covid">
+
+  <span class="spacer"></span>
+
+  @if (userName$ | async; as userName) {
+    <span class="user-name">
+      Belépve: {{ userName }}
+    </span>
+
+    <button
+      mat-icon-button
+      (click)="logout()"
+      aria-label="Kilépés"
+    >
+      <mat-icon>logout</mat-icon>
+    </button>
+  } @else {
+      <button
+        mat-raised-button 
+        color="primary" 
+        [routerLink]="['/auth/register']" 
+      >
+        Regisztráció
+      </button>
+  }
+</mat-toolbar>

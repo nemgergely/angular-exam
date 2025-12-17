@@ -1,0 +1,23 @@
+.container {
+  padding: 32px;
+  width: 50%;
+  margin: 15px auto;
+  border-radius: 8px;
+  background-color: #6a1158;
+  color: #ffffff;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+  mat-form-field {
+      width: 100%;
+      margin-top: 10px;
+  }
+
+  mat-label, mat-error, input {
+    color: #ffffff;
+  }
+
+  button {
+    margin: 8px 8px 0px 0px;
+    color: #6a1158;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>Regisztráció</h2>
+  <form [formGroup]="formGroup" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Név</mat-label>
+      <input matInput formControlName="name">
+      @if (formGroup.controls.name.errors?.['required']) {
+        <mat-error>A név magadása kötelező</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+      @if (formGroup.controls.email.errors?.['required']) {
+        <mat-error>Az email magadása kötelező</mat-error>
+      }
+      @if (formGroup.controls.email.errors?.['email']) {
+        <mat-error>Az email helytelen formátumban lett megadva</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Jelszó</mat-label>
+      <input matInput type="password" formControlName="password">
+      @if (formGroup.controls.password.errors?.['required']) {
+        <mat-error>A jelszó magadása kötelező</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Jelszó újra</mat-label>
+      <input matInput type="password" formControlName="passwordAgain">
+      @if (formGroup.controls.passwordAgain.errors?.['required']) {
+        <mat-error>A jelszó megerősítése kötelező</mat-error>
+      }
+    </mat-form-field>
+
+    <button mat-raised-button="primary">Regisztráció</button>
+    <button mat-raised-button="warn" [routerLink]="['../login']">Vissza</button>
+  </form>
+</div>

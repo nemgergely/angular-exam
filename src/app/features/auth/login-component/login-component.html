@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Bejelentkezés</h2>
+  <form [formGroup]="formGroup" (ngSubmit)="submit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email">
+      @if (formGroup.controls.email.errors?.['required']) {
+        <mat-error>Az email magadása kötelező</mat-error>
+      }
+      @if (formGroup.controls.email.errors?.['email']) {
+        <mat-error>Az email helytelen formátumban lett megadva</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Jelszó</mat-label>
+      <input matInput type="password" formControlName="password">
+      @if (formGroup.controls.password.errors?.['required']) {
+        <mat-error>A jelszó magadása kötelező</mat-error>
+      }
+    </mat-form-field>
+
+    @if (error) {
+      <mat-error>{{ error }}</mat-error>
+    }
+
+    <button
+      mat-raised-button 
+      type="submit" 
+      [disabled]="formGroup.invalid"
+    >
+      Belépés
+    </button>
+
+    <button
+      mat-raised-button 
+      [routerLink]="['../../data']"
+    >
+      Keresés belépés nélkül
+    </button>
+  </form>
+</div>
